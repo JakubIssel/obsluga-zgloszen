@@ -1,0 +1,92 @@
+{
+  "name": "Obsługa zgłoszeń (Claude triage)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zgloszenie",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5b0f6a1e-1111-4c1a-9a01-000000000001",
+      "name": "Nowe zgłoszenie (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "5b0f6a1e-1111-4c1a-9a01-0000000000aa"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8080/triage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: $json.body.from, subject: $json.body.subject, body: $json.body.body, message_id: $json.body.message_id || '' }) }}",
+        "options": {}
+      },
+      "id": "5b0f6a1e-1111-4c1a-9a01-000000000002",
+      "name": "Klasyfikacja (Claude)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict"},
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.needs_human }}",
+              "rightValue": true,
+              "operator": {"type": "boolean", "operation": "true", "singleValue": true}
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5b0f6a1e-1111-4c1a-9a01-000000000003",
+      "name": "Czy do człowieka?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'do_czlowieka', kategoria: $json.category, pilnosc: $json.priority, odpowiedz_do: $json.respond_by, podsumowanie: $json.summary } }}",
+        "options": {}
+      },
+      "id": "5b0f6a1e-1111-4c1a-9a01-000000000004",
+      "name": "Odpowiedź: kolejka pracownika",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, -100]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'szkic_do_zatwierdzenia', kategoria: $json.category, szkic: $json.draft_reply } }}",
+        "options": {}
+      },
+      "id": "5b0f6a1e-1111-4c1a-9a01-000000000005",
+      "name": "Odpowiedź: szkic do zatwierdzenia",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 100]
+    }
+  ],
+  "connections": {
+    "Nowe zgłoszenie (webhook)": {"main": [[{"node": "Klasyfikacja (Claude)", "type": "main", "index": 0}]]},
+    "Klasyfikacja (Claude)": {"main": [[{"node": "Czy do człowieka?", "type": "main", "index": 0}]]},
+    "Czy do człowieka?": {
+      "main": [
+        [{"node": "Odpowiedź: kolejka pracownika", "type": "main", "index": 0}],
+        [{"node": "Odpowiedź: szkic do zatwierdzenia", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "pinData": {}
+}

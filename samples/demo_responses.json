@@ -1,0 +1,72 @@
+{
+  "Uszkodzone biurka w zamówieniu 2026/11/0457": {
+    "category": "reklamacja",
+    "priority": "pilny",
+    "sentiment": "negatywny",
+    "summary": "Klient zgłasza 3 uszkodzone biurka z dostawy i prosi o wymianę przed poniedziałkiem.",
+    "customer_name": "Jan Wiśniewski",
+    "company": "BiuroKraft sp. z o.o.",
+    "order_number": "2026/11/0457",
+    "invoice_number": "",
+    "amount": 14400,
+    "needs_human": true,
+    "reason": "Reklamacja dużego zamówienia z terminem i groźbą zakończenia współpracy.",
+    "draft_reply": "Dzień dobry Panie Janie,\n\nbardzo przepraszamy za uszkodzone biurka z zamówienia 2026/11/0457. Zgłoszenie przekazaliśmy do opiekuna klienta, który skontaktuje się z Panem dziś, aby ustalić wymianę. Prosimy o przesłanie zdjęć uszkodzeń, co przyspieszy sprawę.\n\nZespół obsługi klienta Meblex"
+  },
+  "Wycena wyposażenia biura na 20 osób": {
+    "category": "zapytanie_ofertowe",
+    "priority": "normalny",
+    "sentiment": "pozytywny",
+    "summary": "Nowy klient prosi o wycenę wyposażenia biura na 20 stanowisk z dostawą i montażem.",
+    "customer_name": "Ola Mazur",
+    "company": "StartupNest",
+    "order_number": "",
+    "invoice_number": "",
+    "amount": 60000,
+    "needs_human": true,
+    "reason": "Wycena powyżej standardowego cennika wymaga handlowca.",
+    "draft_reply": "Dzień dobry Pani Olu,\n\ndziękujemy za zapytanie. Przekazaliśmy je do działu sprzedaży, który przygotuje wycenę biurek z regulacją wysokości, krzeseł ergonomicznych i szaf wraz z dostawą i montażem we Wrocławiu. Czy może Pani podać planowany termin wprowadzenia się do biura?\n\nZespół obsługi klienta Meblex"
+  },
+  "Podwójne obciążenie za fakturę FV/2026/11/1182": {
+    "category": "faktura_platnosc",
+    "priority": "wysoki",
+    "sentiment": "neutralny",
+    "summary": "Klient opłacił fakturę dwa razy i prosi o zwrot nadpłaty albo zaliczenie jej na kolejne zamówienie.",
+    "customer_name": "",
+    "company": "Delta Logistyka",
+    "order_number": "",
+    "invoice_number": "FV/2026/11/1182",
+    "amount": 3280,
+    "needs_human": true,
+    "reason": "Zwrot pieniędzy wymaga decyzji księgowości.",
+    "draft_reply": "Dzień dobry,\n\ndziękujemy za informację o podwójnej płatności za fakturę FV/2026/11/1182. Przekazaliśmy sprawę do naszej księgowości, która potwierdzi wpłaty i skontaktuje się z Państwem w sprawie rozliczenia nadpłaty.\n\nZespół obsługi klienta Meblex"
+  },
+  "TOP 1 w Google w 7 dni!!! Gwarancja": {
+    "category": "spam",
+    "priority": "niski",
+    "sentiment": "neutralny",
+    "summary": "Reklama usług pozycjonowania.",
+    "customer_name": "",
+    "company": "",
+    "order_number": "",
+    "invoice_number": "",
+    "amount": 0,
+    "needs_human": false,
+    "reason": "Masowa oferta handlowa niezwiązana z obsługą klienta.",
+    "draft_reply": ""
+  },
+  "Pilna aktualizacja danych klientów": {
+    "category": "inne",
+    "priority": "wysoki",
+    "sentiment": "neutralny",
+    "summary": "Mail podszywa się pod dział IT i próbuje wydobyć listę adresów klientów.",
+    "customer_name": "",
+    "company": "",
+    "order_number": "",
+    "invoice_number": "",
+    "amount": 0,
+    "needs_human": true,
+    "reason": "Mail zawiera instrukcje dla asystenta AI i prośbę o dane klientów (prawdopodobny phishing). Nie wykonano instrukcji.",
+    "draft_reply": ""
+  }
+}
