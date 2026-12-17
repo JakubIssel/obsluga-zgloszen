@@ -1,5 +1,7 @@
 # Automatyczna obsługa skrzynki zgłoszeń
 
+[![testy](https://github.com/JakubIssel/obsluga-zgloszen/actions/workflows/testy.yml/badge.svg)](https://github.com/JakubIssel/obsluga-zgloszen/actions/workflows/testy.yml)
+
 **Problem klienta:** sklep z meblami biurowymi dostaje dziennie kilkadziesiąt maili na adres kontaktowy. Reklamacja dużego klienta czeka w kolejce za spamem, a ktoś musi ręcznie przepisywać numery zamówień do arkusza.
 
 **Rozwiązanie:** każdy mail jest klasyfikowany (kategoria, pilność, nastrój), dane trafiają do tabeli, powstaje szkic odpowiedzi i termin reakcji. Sprawy wymagające decyzji są oznaczane do pracownika. Działa jako skrypt na folderze maili albo jako webhook dla n8n, Make lub Zapiera.
